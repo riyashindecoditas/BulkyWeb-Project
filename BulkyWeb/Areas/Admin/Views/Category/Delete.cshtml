@@ -1,0 +1,44 @@
+﻿@model Bulky.Models.Category
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow border-0">
+
+                
+                <div class="card-header bg-secondary bg-gradient py-3 text-center">
+                    <h2 class="text-white">Delete Category</h2>
+                </div>
+
+                
+                <div class="card-body p-4"></div>
+            
+                <form method="Post">
+
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="form-floating py-2 col-12">
+                        <input asp-for="Name" class="form-control border-0 shadow" />
+                        <label asp-for="Name" class="ms-2"></label>
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-floating py-2 col-12">
+                        <input asp-for="DisplayOrder" class="form-control border-0 shadow" />
+                        <label asp-for="DisplayOrder" class="ms-2"></label>
+                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Delete</button>
+                        <a asp-controller="Category" asp-action="Index"
+                               class="btn btn-outline-primary">
+                            Back To List
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

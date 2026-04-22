@@ -1,0 +1,129 @@
+﻿@model ProductVM
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow border-0">
+
+                
+                <div class="card-header bg-secondary bg-gradient py-3 text-center">
+                    <h2 class="text-white">@(Model.Products.Id!=0?"Update":"Create") Products</h2>
+                </div>
+
+                
+                <div class="card-body p-4">
+
+                    <form method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Products.Id" />
+                        <input asp-for="Products.ImageURL" hidden />
+                        <div class="row">
+                           <div class="col-10">
+
+                                <div class=" border p-3">
+                                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Title" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Title" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Title" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Description" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Description" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Description" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.ISBN" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.ISBN" class="ms-2"></label>
+                                        <span asp-validation-for="Products.ISBN" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Author" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Author" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Author" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.ListPrice" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.ListPrice" class="ms-2"></label>
+                                        <span asp-validation-for="Products.ListPrice" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Price50" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Price50" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Price50" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Price" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Price" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Price" class="text-danger"></span>
+                                    </div>
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <input asp-for="Products.Price100" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.Price100" class="ms-2"></label>
+                                        <span asp-validation-for="Products.Price100" class="text-danger"></span>
+                                    </div>
+
+                        
+                                    <div class="form-floating py-2 col-12">
+                                        <select asp-for="Products.CategoryId" asp-items="@Model.CategoryList" class="form-select border-0 shadow">
+                                            <option disabled selected>----Select Category---</option>
+                                        </select>
+                                        <label asp-for="Products.CategoryId" class="ms-2"></label>
+                                        <span asp-validation-for="Products.CategoryId" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-floating py-2 col-12">
+                                        <input type="file" name="file" class="form-control border-0 shadow" />
+                                        <label asp-for="Products.ImageURL" class="ms-2"></label>
+                                        <span asp-validation-for="Products.ImageURL" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        @if (Model.Products.Id != 0)
+                                        {
+                                            <button type="submit" class="btn btn-primary">Update</button>
+                                        }
+                                        else
+                                        {
+                                            <button type="submit" class="btn btn-primary">Create</button>
+                                        }
+                               
+                                        <a asp-controller="Products" asp-action="Index"
+                                               class="btn btn-outline-primary">
+                                            Back To List
+                                        </a>
+                                    </div>
+                                </div>
+
+                           </div>
+                           <div class="col-2">
+                               <img src="@Url.Content(Model.Products.ImageURL)" width="100%"
+                                  style="border-radius:5px; border:1px solid #bbb9b9"/>
+                           </div>
+
+                        </div>
+
+                     
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

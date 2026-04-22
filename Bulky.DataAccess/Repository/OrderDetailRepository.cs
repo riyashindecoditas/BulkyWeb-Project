@@ -1,0 +1,26 @@
+﻿using Bulky.DataAccess.Data;
+using Bulky.DataAccess.Repository.IRepository;
+using Bulky.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Text;
+using Bulky.DataAccess.Repository;
+
+namespace Bulky.DataAccess.Repository
+{
+    public class OrderDetailRepository : Repository1<OrderDetail> , IOrderDetailRepository
+    {
+        private ApplicationDbContext _db;
+        public OrderDetailRepository(ApplicationDbContext db) : base(db)
+            {
+            _db = db;
+        }
+
+       
+        public void Update(OrderDetail obj)
+        {
+           _db.OrderDetails.Update(obj);
+        }
+    }
+}
